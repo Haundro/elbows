@@ -16,10 +16,15 @@
   <div class="group" id="mouths"><h3>Sing <button id="sound" class="small" aria-pressed="true">sound on</button></h3></div>
 </section>
 <nav id="cards" aria-label="The eight people"></nav>
-<aside id="go"><button id="vr" class="big plain" hidden>Put on the headset</button><button id="mirror" class="big">Look into the mirror</button></aside>
+<aside id="go"><button id="vr" class="big plain" hidden>Put on the headset</button><p id="vrhelp">Trigger: the next person, or an elbow in the hat. Grip: into the mayor's hat and out again.</p><button id="mirror" class="big">Look into the mirror</button><button id="hat" class="big">Into the mayor's hat</button><button id="deeper" class="big" hidden>Into his hat</button></aside>
+<p id="count" aria-live="polite"></p>
 <p id="hint" role="status"></p>
 <div id="load"><span>Everybody is coming</span></div>
 <noscript>This page needs JavaScript.</noscript>
+<script>
+// opened by a double click, a browser lets nobody in: say where the page lives instead
+if (location.protocol === 'file:') document.querySelector('#load').innerHTML = '<div class="file"><p>Opened from a folder, this page stays empty: browsers do not load the people from a disk.</p><p><a class="plain" href="https://haundro.github.io/elbows/">haundro.github.io/elbows</a></p><p class="small-print">Or start a small web server in this folder: python3 -m http.server, then http://localhost:8000. The avatars themselves lie in the folder vrm and need no page.</p></div>';
+</script>
 <script type="module" src="main.js"></script>
 </body>
 </html>
