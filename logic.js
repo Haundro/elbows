@@ -6,6 +6,8 @@ export const ROOM = { pip: '#8ED2C4', hobb: '#F3C46B', bunn: '#8FD0B8', gran: '#
 export const MOODS = ['happy', 'angry', 'sad', 'relaxed', 'surprised'], MOUTHS = ['aa', 'ih', 'ou', 'ee', 'oh'], EXTRA = ['blink', 'laugh'];
 export const next = (key, by) => ORDER[(ORDER.indexOf(key) + by + ORDER.length) % ORDER.length];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+/** A file; when it gets lost, a second try by itself after a moment. */
+export async function get(url, kind = 'arrayBuffer', wait = 1200) { const go = async o => { const a = await fetch(url, o); if (!a.ok) throw new Error(`${url}: ${a.status}`); return await a[kind]() }; try { return await go() } catch { await new Promise(q => setTimeout(q, wait)); return go({ cache: 'reload' }) } }
 
 /** Plays one move and fades into the next in a third of a second. Boots never go through the floor on the way. */
 export class Mover {
