@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Elbows Included: eight people to put on</title>
+<meta name="description" content="Eight town people as VRM 1.0 avatars, free for everybody. Pick one, make a face, look into the mirror.">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stage" aria-label="The person you have picked. Drag to turn."></canvas>
+<header><h1>Elbows Included</h1><p>Eight people from our town. Pick one, turn them round, put them on.</p></header>
+<section id="who" aria-live="polite"><h2></h2><p class="job"></p><p class="secret"></p><button id="round">Turn round</button> <a id="take" class="plain" download>Take home</a><p class="small-print"></p></section>
+<section id="does">
+  <div class="group" id="moves"><h3>Moves</h3></div>
+  <div class="group" id="moods"><h3>Moods</h3></div>
+  <div class="group" id="mouths"><h3>Sing <button id="sound" class="small" aria-pressed="true">sound on</button></h3></div>
+</section>
+<nav id="cards" aria-label="The eight people"></nav>
+<aside id="go"><button id="vr" class="big plain" hidden>Put on the headset</button><button id="mirror" class="big">Look into the mirror</button></aside>
+<p id="hint" role="status"></p>
+<div id="load"><span>Everybody is coming</span></div>
+<noscript>This page needs JavaScript.</noscript>
+<script type="module" src="main.js"></script>
+</body>
+</html>
